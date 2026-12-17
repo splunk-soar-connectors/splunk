@@ -4,7 +4,7 @@ from soar_sdk.abstract import SOARClient
 from soar_sdk.action_results import ActionOutput, OutputField, PermissiveActionOutput
 from soar_sdk.params import Param, Params
 
-from ..app import Asset, SplunkHelper, app
+from ..app import Asset, SplunkHelper, app, escape_spl_string
 
 
 class GetHostEventsParams(Params):
@@ -49,7 +49,7 @@ def get_host_events(
         params.last_n_days, "'last_n_days' action"
     )
 
-    search_query = f'search host="{ip_hostname}"'
+    search_query = f'search host="{escape_spl_string(ip_hostname)}"'
     if last_n_days:
         search_query += f" earliest=-{last_n_days}d"
 
